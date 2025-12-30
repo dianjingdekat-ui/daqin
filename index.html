@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大秦风云</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #0a0000;
+      background-image: 
+        repeating-linear-gradient(
+          90deg,
+          rgba(139, 69, 19, 0.25) 0px,
+          rgba(139, 69, 19, 0.1) 2px,
+          transparent 2px,
+          transparent 8px,
+          rgba(139, 69, 19, 0.2) 8px,
+          rgba(139, 69, 19, 0.08) 10px,
+          transparent 10px,
+          transparent 20px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0px,
+          transparent 100px,
+          rgba(60, 30, 10, 0.5) 100px,
+          rgba(60, 30, 10, 0.5) 103px
+        ),
+        radial-gradient(ellipse at top, #1a0a0a 0%, #0d0000 50%, #000 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Noto Serif SC', serif;
+      overflow: hidden;
+    }
+
+    .floating-text {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-text span {
+      position: absolute;
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      white-space: nowrap;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.2em;
+    }
+
+    .floating-text span.red {
+      color: rgba(180, 30, 30, 0.75);
+    }
+
+    .floating-text span.gold {
+      color: rgba(201, 162, 39, 0.7);
+    }
+    .floating-text span.animate1 {
+  animation: floatA 25s ease-in-out infinite;
+}
+
+.floating-text span.animate2 {
+  animation: floatB 30s ease-in-out infinite;
+}
+
+.floating-text span.animate3 {
+  animation: floatA 20s ease-in-out infinite reverse;
+}
+
+@keyframes floatA {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-12px);
+    opacity: 0.85;
+  }
+}
+
+@keyframes floatB {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translateY(10px);
+    opacity: 0.4;
+  }
+  66% {
+    transform: translateY(-8px);
+    opacity: 0.9;
+  }
+}
+
+.container {
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  color: #c9a227;
+  text-shadow: 
+    0 0 10px rgba(201, 162, 39, 0.5),
+    0 0 30px rgba(201, 162, 39, 0.3),
+    3px 3px 0 #8b0000;
+  letter-spacing: 0.3em;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #a08050;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  letter-spacing: 0.5em;
+  margin-bottom: 50px;
+}.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.menu-item {
+  display: block;
+  width: clamp(160px, 40vw, 200px);
+  padding: 15px 30px;
+  background: linear-gradient(135deg, rgba(26,5,5,0.95) 0%, rgba(45,10,10,0.95) 100%);
+  border: 1px solid #c9a227;
+  color: #c9a227;
+  text-decoration: none;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  letter-spacing: 0.2em;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.menu-item::before,
+.menu-item::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #c9a227;
+  transform: rotate(45deg);
+}
+
+.menu-item::before {
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.menu-item::after {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.menu-item:hover {
+  background: linear-gradient(135deg, #3d0a0a 0%, #5c1515 100%);
+  box-shadow: 
+    0 0 20px rgba(201, 162, 39, 0.3),
+    inset 0 0 20px rgba(139, 0, 0, 0.3);
+  transform: scale(1.05);
+}
+
+.decoration {
+  margin: 30px 0;
+}
+
+.seal {
+  display: inline-block;
+  width: clamp(60px, 12vw, 80px);
+  height: clamp(60px, 12vw, 80px);
+  border: 3px solid #8b0000;
+  color: #8b0000;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: clamp(54px, 11vw, 74px);
+  transform: rotate(-5deg);
+  opacity: 0.8;
+}footer {
+      margin-top: 30px;
+      color: #5a4a3a;
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+    }
+
+    .container::before {
+      content: '';
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      border: 1px solid rgba(201, 162, 39, 0.2);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-text" id="floatingText"></div>
+
+  <div class="container">
+    <header>
+      <h1>大秦风云</h1>
+      <p class="subtitle">— 战国历史文字游戏 —</p >
+    </header>
+    
+    <nav class="menu">
+      <a href=" " class="menu-item">开始游戏</a >
+      <a href="javascript:void(0)" class="menu-item">游戏介绍</a >
+      <a href="javascript:void(0)" class="menu-item">历史背景</a >
+      <a href="javascript:void(0)" class="menu-item">制作名单</a >
+    </nav>
+    
+    <div class="decoration">
+      <div class="seal">秦</div>
+    </div>
+    
+    <footer>
+      <p>以史为鉴</p >
+    </footer>
+  </div><script>
+    const textsData = [
+      { text: '嬴渠梁', x: 9, y: 12, color: 'gold', anim: 1 },
+      { text: '嬴驷', x: 17, y: 18, color: 'red', anim: 2 },
+      { text: '嬴荡', x: 25, y: 11, color: 'gold', anim: 3 },
+      { text: '嬴稷', x: 34, y: 15, color: 'red', anim: 1 },
+      { text: '嬴柱', x: 66, y: 13, color: 'gold', anim: 2 },
+      { text: '嬴子楚', x: 75, y: 17, color: 'red', anim: 3 },
+      { text: '嬴政', x: 84, y: 11, color: 'gold', anim: 1 },
+      { text: '卫鞅', x: 11, y: 28, color: 'red', anim: 2 },
+      
+      { text: '张仪', x: 19, y: 35, color: 'red', anim: 3 },
+      { text: '甘茂', x: 27, y: 26, color: 'gold', anim: 1 },
+      { text: '白起', x: 35, y: 32, color: 'red', anim: 2 },
+      { text: '范雎', x: 91, y: 19, color: 'gold', anim: 3 },
+      { text: '魏冉', x: 65, y: 29, color: 'red', anim: 1 },
+      { text: '李斯', x: 73, y: 34, color: 'gold', anim: 2 },
+      { text: '王翦', x: 82, y: 27, color: 'red', anim: 3 },
+      { text: '蒙恬', x: 90, y: 36, color: 'gold', anim: 1 },
+      
+      { text: '司马错', x: 8, y: 44, color: 'gold', anim: 2 },
+      { text: '樗里疾', x: 18, y: 50, color: 'red', anim: 3 },
+      { text: '公孙衍', x: 26, y: 42, color: 'gold', anim: 1 },
+      { text: '宣太后', x: 33, y: 48, color: 'red', anim: 2 },
+      { text: '变法', x: 67, y: 45, color: 'gold', anim: 3 },
+      { text: '连横', x: 76, y: 51, color: 'red', anim: 1 },
+      { text: '耕战', x: 85, y: 43, color: 'gold', anim: 2 },
+      { text: '统一', x: 92, y: 49, color: 'red', anim: 3 },
+      
+      { text: '治世不一道', x: 5, y: 60, color: 'red', anim: 1 },
+      { text: '便国不法古', x: 20, y: 66, color: 'gold', anim: 2 },
+      { text: '君臣相知', x: 28, y: 58, color: 'red', anim: 3 },
+      { text: '法不阿贵', x: 35, y: 64, color: 'gold', anim: 1 },
+      { text: '欲传商君', x: 65, y: 61, color: 'red', anim: 2 },
+      { text: '道不拾遗', x: 86, y: 63, color: 'red', anim: 1 },
+      { text: '秦人富强', x: 91, y: 65, color: 'gold', anim: 2 },
+      
+      { text: '公如青山我如松柏', x: 12, y: 60, color: 'gold', anim: 3 },
+      { text: '如君不去寡人恨君', x: 80, y: 58, color: 'red', anim: 1 },
+      { text: '军功爵', x: 24, y: 72, color: 'red', anim: 2 },
+      { text: '商君法', x: 70, y: 71, color: 'gold', anim: 3 },
+    ];
+
+    const container = document.getElementById('floatingText');
+    
+    textsData.forEach(item => {
+      const span = document.createElement('span');
+      span.textContent = item.text;
+      span.className = item.color + ' animate' + item.anim;
+      span.style.left = item.x + '%';
+      span.style.top = item.y + '%';
+      container.appendChild(span);
+    });
+  </script>
+</body>
+</html>
